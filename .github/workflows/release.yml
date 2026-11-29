@@ -20,9 +20,9 @@ jobs:
   release-please:
     name: release-please
     if: github.event_name == 'push'
-    uses: Jaws-Platform/jaws/.github/workflows/site-release-please.yml@v0.81.0
+    uses: JWall-Engineering/platform/.github/workflows/site-release-please.yml@live
     # By name: `secrets: inherit` reaches only a workflow in the same account
-    # or organization, and jaws lives in Jaws-Platform.
+    # or organization, and the hub lives in JWall-Engineering.
     secrets:
       RELEASE_BOT_CLIENT_ID: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
@@ -101,11 +101,10 @@ jobs:
     name: deploy
     needs: [tag, build]
     if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' }}
-    uses: Jaws-Platform/jaws/.github/workflows/site-deploy.yml@v0.81.0
+    uses: JWall-Engineering/platform/.github/workflows/site-deploy.yml@live
     with:
       artifact: site
       tag: ${{ needs.tag.outputs.tag }}
-      apply-role-arn: ${{ vars.AWS_APPLY_ROLE_ARN }}
       site-url: https://jwall.engineering
     permissions:
       contents: read
