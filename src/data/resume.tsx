@@ -353,6 +353,29 @@ export const DATA = {
       image: "/projects/prog-strength-thumbnail.png",
       video: "",
     },
+    {
+      title: "Walter",
+      href: "https://github.com/jwallace145/walter-backend",
+      dates: "July 2024 - October 2025",
+      active: false,
+      description:
+        "An AI-powered personal finance platform: link bank, credit and investment accounts through Plaid, track net worth and cash flow on one dashboard, and let a machine-learning pipeline categorize every transaction. A serverless Python API on AWS Lambda with an OpenAPI 3 spec, deployed on every merge through ECR and a Lambda release alias and watched by Datadog monitors and canaries, behind a Next.js frontend whose server-side proxy keeps tokens out of the browser. My first full-stack product end to end, built before Jaws.",
+      technologies: ["Python", "AWS Lambda", "Next.js", "TypeScript", "Plaid", "Datadog"],
+      links: [
+        {
+          type: "Backend",
+          href: "https://github.com/jwallace145/walter-backend",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Frontend",
+          href: "https://github.com/jwallace145/walter-frontend-v2",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/projects/walter-thumbnail.png",
+      video: "",
+    },
   ],
   // TODO: hackathons, if any. The section is disabled above until you add some.
   hackathons: [
