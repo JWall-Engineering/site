@@ -11,7 +11,7 @@ Use GitHub's private vulnerability reporting instead:
 3. Describe the issue, how to reproduce it, and its impact.
 
 Or open the form directly:
-<https://github.com/jwallace145/site/security/advisories/new>
+<https://github.com/JWall-Engineering/site/security/advisories/new>
 
 You should get an acknowledgement within a week. Once a fix is released the
 advisory is published and you are credited unless you ask otherwise.
