@@ -1,116 +1,48 @@
+[![JWall Engineering](https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/banner/jwall-engineering-readme-banner.png)](https://github.com/JWall-Engineering)
+
 # site
 
-Personal website of Jimmy Wallace. A static [Astro](https://astro.build) site
-served from AWS S3 + CloudFront, released with Release Please and deployed by
-GitHub Actions.
+[![GitHub release](https://img.shields.io/github/v/release/JWall-Engineering/site?label=release)](https://github.com/JWall-Engineering/site/releases/latest)
+[![CI](https://github.com/JWall-Engineering/site/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/JWall-Engineering/site/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/JWall-Engineering/site/blob/main/LICENSE)
 
-**Live:** <https://jwall.engineering>
+The website of JWall Engineering LLC, at **<https://jwall.engineering>**. It is
+Jimmy Wallace's home on the web, as the company's single member and its
+engineer: the full project history, the work experience, and soon a resume and
+cover letter. It is written for employers and for clients of the company's
+software consulting. It is part of [JWall Engineering](https://github.com/JWall-Engineering)
+and runs on [Jaws](https://github.com/Jaws-Platform/jaws).
 
-[![CI](https://github.com/JWall-Engineering/site/actions/workflows/ci.yml/badge.svg)](https://github.com/JWall-Engineering/site/actions/workflows/ci.yml)
-[![Release](https://github.com/JWall-Engineering/site/actions/workflows/release.yml/badge.svg)](https://github.com/JWall-Engineering/site/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+## How it works
 
-## Stack
+A static [Astro](https://astro.build) site (TypeScript, React islands, Tailwind
+CSS) served from S3 and CloudFront. Its infrastructure is [`jaws.yaml`](jaws.yaml),
+planned on every pull request and applied on every release by the workflows of
+JWall Engineering's [platform](https://github.com/JWall-Engineering/platform).
 
-| Layer   | Choice                                                                                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Site    | Astro (static output), TypeScript, React islands, Tailwind CSS v4, MDX                                                                                 |
-| Tooling | pnpm (pinned via `packageManager`), Node LTS (`.nvmrc`), ESLint, Prettier, commitlint, lefthook, Vitest                                                |
-| Hosting | S3 (private, OAC) + CloudFront, described by [`jaws.yaml`](jaws.yaml) and managed by the `jaws` CLI from [jaws](https://github.com/Jaws-Platform/jaws) |
-| CI/CD   | GitHub Actions: PR checks, Release Please, OIDC deploy                                                                                                 |
+- **Pull requests** are squash-merged as one-line conventional commits, and each
+  one gets a live preview at `https://pr-<n>.preview.jwall.engineering/`.
+- **Releases** are made by merging the Release Please pull request, which tags
+  the version and deploys it. The footer shows the deployed version.
+
+Most content lives in [`src/data/resume.tsx`](src/data/resume.tsx), and the
+site settings in [`src/data/config.ts`](src/data/config.ts).
 
 ## Local development
 
 ```bash
-nvm use
-corepack enable          # or: npm i -g pnpm
-pnpm install             # installs git hooks too
-pnpm dev                 # http://localhost:4321
+nvm use && corepack enable
+pnpm install   # also installs the git hooks
+pnpm dev       # http://localhost:4321
 ```
 
-| Command                     | Action                            |
-| --------------------------- | --------------------------------- |
-| `pnpm build`                | Static build into `dist/`         |
-| `pnpm preview`              | Serve `dist/` locally             |
-| `pnpm check`                | `astro check` (types + templates) |
-| `pnpm lint` / `pnpm format` | ESLint / Prettier                 |
-| `pnpm test`                 | commitlint rule tests             |
-
-Content lives in three places; search for `TODO:` to find every placeholder.
-
-| File                     | Controls                                                              |
-| ------------------------ | --------------------------------------------------------------------- |
-| `src/data/resume.tsx`    | Name, bio, work, education, projects, skills, interests, social links |
-| `src/data/config.ts`     | Site name, URL, SEO, theme colours, font size                         |
-| `src/content/blog/*.mdx` | Blog posts (`example-post.mdx` is a template)                         |
-| `public/brand/`          | The JWall Engineering logo; the favicon and touch icon derive from it |
-
-The footer links to this repository and shows the site version from
-`package.json`, which Release Please bumps on every release, linked to that
-release on GitHub.
-
-Two optional build-time variables, read in `astro.config.mjs`: `SITE_URL`
-overrides the public URL in `src/data/config.ts` (CI sets it per GitHub
-environment) and `BASE_PATH` serves the site under a sub-path (PR previews).
-
-## Release and deploy flow
-
-Every change is a PR, squash-merged into `main` as a single one-line
-[conventional commit](https://www.conventionalcommits.org). From there:
-
-```
-  PR merged into main
-          │
-          ▼
-  release.yml: Release Please
-  opens / updates "chore(main): release X.Y.Z"
-  (version bump + CHANGELOG.md)
-          │
-          │  owner reviews and merges the release PR   ◄── the only manual gate
-          ▼
-  release.yml on that merge:
-    tag vX.Y.Z + GitHub Release
-          │
-          ▼
-  build job: checkout tag → pnpm build → artifact
-  deploy (reusable site-deploy.yml, environment: prod)
-    OIDC → jaws release: terraform apply → sync prod/ → CloudFront invalidation
-          │
-          ▼
-  live site
-```
-
-- Release PRs are never auto-merged. Merging one _is_ the release.
-- The deploy job assumes an AWS role via OIDC; there are no long-lived keys.
-- `workflow_dispatch` on the Release workflow redeploys the latest (or a given) tag.
-
-### PR previews
-
-Every pull request from a branch in this repository is built and published to
-`https://pr-<n>.preview.jwall.engineering/` (the `previews/pr-<n>/` prefix of the
-site bucket). The URL is posted as a sticky comment; the prefix is deleted
-when the PR closes. Forks get no preview (no OIDC token). Publishing and
-cleanup are the reusable `site-preview.yml` workflow from jaws.
-
-- Details: [CONTRIBUTING.md](CONTRIBUTING.md), [docs/repo-setup.md](docs/repo-setup.md).
-
-## Repository layout
-
-```
-src/                 Astro site
-jaws.yaml   the site's infrastructure, managed by the jaws CLI
-tools/commitlint/    custom "one-line commit" rule and its tests
-.github/             workflows (ci, release, preview), composite setup action, templates, dependabot
-docs/repo-setup.md   one-time GitHub configuration (gh commands)
-```
-
-## Credits
-
-Built from the [Starfolio](https://github.com/webrating/starfolio) Astro
-template by [webrating](https://github.com/webrating), itself a port of the
-[dillionverma/portfolio](https://github.com/dillionverma/portfolio) design.
-Both are MIT licensed; their notices are retained in [NOTICE](NOTICE).
+`pnpm build`, `pnpm check`, `pnpm lint` and `pnpm test` are what CI runs. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the conventions and
+[docs/repo-setup.md](docs/repo-setup.md) for the repository's one-time setup.
 
 ## License
 
-[MIT](LICENSE) © 2026 Jimmy Wallace. See [NOTICE](NOTICE) for upstream notices.
+[MIT](LICENSE) © 2026 JWall Engineering LLC. The site began as the
+[Starfolio](https://github.com/webrating/starfolio) template, a port of
+[dillionverma/portfolio](https://github.com/dillionverma/portfolio); their
+notices are in [NOTICE](NOTICE).

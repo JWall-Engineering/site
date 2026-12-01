@@ -3,8 +3,8 @@
   "version": "1.32.0",
   "private": true,
   "type": "module",
-  "description": "Personal website of Jimmy Wallace, built with Astro and deployed to AWS S3 + CloudFront.",
-  "author": "Jimmy Wallace",
+  "description": "The website of JWall Engineering LLC: Jimmy Wallace's projects and experience, for employers and consulting clients.",
+  "author": "JWall Engineering LLC",
   "license": "MIT",
   "repository": {
     "type": "git",
