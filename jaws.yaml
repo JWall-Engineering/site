@@ -1,13 +1,13 @@
 version: 1
 project: main-site
-repository: jwallace145/site
+repository: JWall-Engineering/site
 domain: jwall.engineering
 
 tags:
   Project: main-site
   Environment: prod
-  Repository: jwallace145/site
-  Owner: jwallace145
+  Repository: JWall-Engineering/site
+  Owner: JWall-Engineering
 
 site:
   output_dir: dist

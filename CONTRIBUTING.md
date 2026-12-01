@@ -82,10 +82,10 @@ The default template loads automatically. Type-specific ones exist in
 `.github/PULL_REQUEST_TEMPLATE/`; GitHub has no picker for them, so add
 `?template=<name>` to the new-PR URL:
 
-- [feature.md](https://github.com/jwallace145/site/compare/main...HEAD?template=feature.md)
-- [fix.md](https://github.com/jwallace145/site/compare/main...HEAD?template=fix.md)
-- [docs.md](https://github.com/jwallace145/site/compare/main...HEAD?template=docs.md)
-- [chore.md](https://github.com/jwallace145/site/compare/main...HEAD?template=chore.md)
+- [feature.md](https://github.com/JWall-Engineering/site/compare/main...HEAD?template=feature.md)
+- [fix.md](https://github.com/JWall-Engineering/site/compare/main...HEAD?template=fix.md)
+- [docs.md](https://github.com/JWall-Engineering/site/compare/main...HEAD?template=docs.md)
+- [chore.md](https://github.com/JWall-Engineering/site/compare/main...HEAD?template=chore.md)
 
 Replace `HEAD` with your branch (`owner:branch` from a fork).
 

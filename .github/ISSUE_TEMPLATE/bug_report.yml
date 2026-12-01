@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for the report. **Security issues must not be filed here**; use
-        [private vulnerability reporting](https://github.com/jwallace145/site/security/advisories/new) instead.
+        [private vulnerability reporting](https://github.com/JWall-Engineering/site/security/advisories/new) instead.
   - type: textarea
     id: what-happened
     attributes:

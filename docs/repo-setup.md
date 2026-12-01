@@ -1,11 +1,11 @@
 # Repository setup
 
-One-time GitHub configuration for `jwallace145/site`, as `gh` commands. Run
-them as the repository owner (`gh auth status` should show `jwallace145`).
+One-time GitHub configuration for `JWall-Engineering/site`, as `gh` commands. Run
+them as an admin of the `JWall-Engineering` organization.
 Everything here is idempotent; re-running is safe.
 
 ```bash
-export REPO=jwallace145/site
+export REPO=JWall-Engineering/site
 ```
 
 ## 1. Create the repo and push
@@ -120,25 +120,16 @@ Release PRs opened with the default `GITHUB_TOKEN` do not trigger workflows, so
 the required checks would never run on them. A GitHub App token behaves like a
 normal user.
 
-1. Open <https://github.com/settings/apps/new>.
-2. **Name:** anything unique, e.g. `jwallace145-release-bot`.
-   **Homepage URL:** the repo URL. **Webhook:** uncheck _Active_.
-3. **Repository permissions:** `Contents: Read and write`,
-   `Pull requests: Read and write`. Nothing else.
-4. **Where can this app be installed?** Only on this account. Create the app.
-5. Note the **Client ID**. Under _Private keys_, **Generate a private key** and
-   download the `.pem`.
-6. **Install App** (left sidebar) → your account → _Only select repositories_
-   → `site`.
-
-Then add the secrets:
+The release App is the organization's `jwall-engineering-releases`, installed
+on every repository in `JWall-Engineering`. Its client ID and key are the
+organization secrets `RELEASE_BOT_CLIENT_ID` and `RELEASE_BOT_PRIVATE_KEY`, so
+this repository sets neither. A repository secret of the same name would
+override them, so check that none is set:
 
 ```bash
-gh secret set RELEASE_BOT_CLIENT_ID --repo "$REPO" --body "<client id>"
-gh secret set RELEASE_BOT_PRIVATE_KEY --repo "$REPO" < /path/to/private-key.pem
+gh secret list --repo "$REPO"   # no RELEASE_BOT_* here
+gh api "repos/$REPO/actions/organization-secrets" --jq '.secrets[].name'
 ```
-
-Delete the local `.pem` once stored.
 
 ## 5. `prod` environment and AWS role variables
 
