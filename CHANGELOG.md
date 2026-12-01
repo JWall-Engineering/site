@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.32.1](https://github.com/JWall-Engineering/site/compare/v1.32.0...v1.32.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-minor-and-patch group across 1 directory with 7 updates ([#120](https://github.com/JWall-Engineering/site/issues/120)) ([26a5d42](https://github.com/JWall-Engineering/site/commit/26a5d42fa22f36a3d236c9981b3cb084acaed283))
+
+
+### Documentation
+
+* rebrand the readme as the jwall engineering website ([#127](https://github.com/JWall-Engineering/site/issues/127)) ([f40393a](https://github.com/JWall-Engineering/site/commit/f40393a911c281959709b67c5fa17582d14b0f9d))
+
 ## [1.32.0](https://github.com/JWall-Engineering/site/compare/v1.31.2...v1.32.0) (2026-12-01)
 
 
