@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.32.0](https://github.com/JWall-Engineering/site/compare/v1.31.2...v1.32.0) (2026-12-01)
+
+
+### Features
+
+* add a jwall engineering llc copyright notice to the footer ([#123](https://github.com/JWall-Engineering/site/issues/123)) ([8e1892b](https://github.com/JWall-Engineering/site/commit/8e1892b5809dac8b46b67065769d374d14b81a51))
+* add walter as an archived project ([#126](https://github.com/JWall-Engineering/site/issues/126)) ([02ca37d](https://github.com/JWall-Engineering/site/commit/02ca37da638bf7d522877ee24ce24ea4a07d2683))
+
 ## [1.31.2](https://github.com/JWall-Engineering/site/compare/v1.31.1...v1.31.2) (2026-12-01)
 
 
