@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.2](https://github.com/JWall-Engineering/site/compare/v1.31.1...v1.31.2) (2026-12-01)
+
+
+### Documentation
+
+* move the repository to the jwall-engineering organization ([#119](https://github.com/JWall-Engineering/site/issues/119)) ([528d9e8](https://github.com/JWall-Engineering/site/commit/528d9e8e800cade2e7cc182af1ffe8fdfe6a4d59))
+
 ## [1.31.1](https://github.com/jwallace145/site/compare/v1.31.0...v1.31.1) (2026-11-27)
 
 
