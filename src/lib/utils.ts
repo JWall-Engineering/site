@@ -56,3 +56,12 @@ export function withBase(path: string, base: string = import.meta.env.BASE_URL):
   const trimmedPath = path.replace(/^\/+/, "");
   return `${trimmedBase}/${trimmedPath}`;
 }
+
+/**
+ * The years a copyright notice covers: the first year alone, or a range from
+ * it to the year of `now` (the build's, since the site is static).
+ */
+export function copyrightYears(firstYear: number, now: Date = new Date()): string {
+  const year = now.getUTCFullYear();
+  return year > firstYear ? `${firstYear}–${year}` : `${firstYear}`;
+}

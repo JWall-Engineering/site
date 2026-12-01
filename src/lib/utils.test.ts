@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withBase } from "./utils";
+import { copyrightYears, withBase } from "./utils";
 
 describe("withBase", () => {
   it("returns root-relative paths unchanged when base is /", () => {
@@ -42,5 +42,19 @@ describe("withBase edge cases", () => {
 
   it("leaves protocol-relative URLs alone", () => {
     expect(withBase("//cdn.example.com/a.png", "/pr-9")).toBe("//cdn.example.com/a.png");
+  });
+});
+
+describe("copyrightYears", () => {
+  it("is the first year alone while the build is in that year", () => {
+    expect(copyrightYears(2026, new Date("2026-12-01T00:00:00Z"))).toBe("2026");
+  });
+
+  it("is a range from the first year to the build's year after that", () => {
+    expect(copyrightYears(2026, new Date("2027-06-15T00:00:00Z"))).toBe("2026–2027");
+  });
+
+  it("never runs backwards when the clock is behind the first year", () => {
+    expect(copyrightYears(2026, new Date("2025-01-01T00:00:00Z"))).toBe("2026");
   });
 });
