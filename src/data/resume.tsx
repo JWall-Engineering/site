@@ -34,17 +34,17 @@ export const DATA = {
   ogImage: "/og_image.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
-    work: { order: 2, enabled: true, heading: "Work Experience", presentLabel: "Present" },
-    education: { order: 3, enabled: true, heading: "Education" },
-    skills: { order: 4, enabled: true, heading: "Skills" },
-    interests: { order: 5, enabled: true, heading: "Hobbies & Interests" },
     projects: {
-      order: 6,
+      order: 2,
       enabled: true,
       label: "My Projects",
       heading: "Check out my latest work",
       text: "Things I build outside of work, mostly at the intersection of AI agents and cloud infrastructure.",
     },
+    work: { order: 3, enabled: true, heading: "Work Experience", presentLabel: "Present" },
+    education: { order: 4, enabled: true, heading: "Education" },
+    skills: { order: 5, enabled: true, heading: "Skills" },
+    interests: { order: 6, enabled: true, heading: "Hobbies & Interests" },
     photos: {
       order: 7,
       enabled: false,
