@@ -5,7 +5,9 @@ export const CONFIG = {
   site: {
     // Brand name: the browser tab title, og:site_name, and the home page title.
     // The person behind it is DATA.name in resume.tsx.
-    name: "JWall Engineering",
+    name: "JWall Engineering LLC",
+    description:
+      "Explore Jimmy Wallace’s software engineering projects, cloud infrastructure work, and consulting services.",
     // Production URL. Overridden by the SITE_URL environment variable at
     // build time (see astro.config.mjs), which previews use.
     url: "https://jwall.engineering",
@@ -18,6 +20,8 @@ export const CONFIG = {
   // SEO Settings
   // ---------------------------------------------------------------------------
   seo: {
+    socialImage:
+      "https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/social/jwall-engineering-social-preview.png",
     titleTemplate: "%s | %n", // %s = page title, %n = CONFIG.site.name
     twitterCard: "summary_large_image" as const,
     robots: "index, follow",

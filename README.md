@@ -28,6 +28,16 @@ JWall Engineering's [platform](https://github.com/JWall-Engineering/platform).
 Most content lives in [`src/data/resume.tsx`](src/data/resume.tsx), and the
 site settings in [`src/data/config.ts`](src/data/config.ts).
 
+### Social previews
+
+The homepage uses the company name and description in `src/data/config.ts`.
+Open Graph and Twitter cards load the [official social preview](https://github.com/JWall-Engineering/jwall-engineering-branding/blob/main/assets/social/jwall-engineering-social-preview.png)
+directly from the branding repository. For a logo change, regenerate the PNG
+there and merge it to `main` at the same path. Sharing apps pick up the new
+artwork when their caches refresh, without a site release. For a company name
+or description change, update the site settings and release the site.
+Blog posts can supply their own preview through the `image` frontmatter field.
+
 ## Local development
 
 ```bash
