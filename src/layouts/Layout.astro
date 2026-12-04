@@ -1,10 +1,9 @@
 ---
 import "../styles/global.css";
-import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
 import NavbarIsland from "@/components/NavbarIsland";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { copyrightYears, withBase } from "@/lib/utils";
+import { copyrightYears, socialImageUrl, withBase } from "@/lib/utils";
 import pkg from "../../package.json";
 
 interface Props {
@@ -14,17 +13,18 @@ interface Props {
   canonicalURL?: string;
 }
 
-const { title, description = DATA.description, image, canonicalURL = Astro.url.href } = Astro.props;
+const {
+  title,
+  description = CONFIG.site.description,
+  image,
+  canonicalURL = Astro.url.href,
+} = Astro.props;
 
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", CONFIG.site.name)
   : CONFIG.site.name;
-const siteUrl = (Astro.site ?? new URL(CONFIG.site.url)).href.replace(/\/$/, "");
-const ogImage = image
-  ? image.startsWith("http")
-    ? image
-    : `${siteUrl}${withBase(image)}`
-  : `${siteUrl}${withBase(DATA.ogImage)}`;
+const ogImage = socialImageUrl(image, Astro.site);
+const imageAlt = image ? undefined : `${CONFIG.site.name} logo`;
 
 // Release Please bumps package.json on every release, so a deployed build
 // shows the version it was tagged with.
@@ -141,12 +141,14 @@ const { baseFontSize } = CONFIG.typography;
     <meta property="og:site_name" content={CONFIG.site.name} />
     <meta property="og:locale" content={CONFIG.site.locale} />
     <meta property="og:image" content={ogImage} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content={CONFIG.seo.twitterCard} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
     <!-- FlickeringGrid header background - matches template exactly -->

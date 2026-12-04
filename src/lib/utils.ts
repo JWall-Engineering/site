@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { CONFIG } from "../data/config";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -55,6 +56,10 @@ export function withBase(path: string, base: string = import.meta.env.BASE_URL):
   const trimmedBase = base.replace(/\/+$/, "");
   const trimmedPath = path.replace(/^\/+/, "");
   return `${trimmedBase}/${trimmedPath}`;
+}
+
+export function socialImageUrl(image: string | undefined, site: URL | undefined): string {
+  return new URL(withBase(image || CONFIG.seo.socialImage), site ?? CONFIG.site.url).href;
 }
 
 /**

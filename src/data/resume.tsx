@@ -29,9 +29,7 @@ export const DATA = {
     "I started my career at [Capital One](/#work) building cloud infrastructure for its robotic process automation platform. As part of the company’s broader cloud migration, I later helped build the pipeline that became Capital One’s standard for deploying services on [AWS Fargate](https://aws.amazon.com/fargate/), and used it to migrate services off ECS on EC2.",
     "I earned my degree in computer science and engineering at [The Ohio State University](/#education), with a minor in mathematics and a concentration in AI. These days, I’m putting that background to work on [Braveheart](/#projects), a chess engine I’m building in my spare time. I train its neural network on billions of positions, all from games Braveheart has played against itself!",
   ].join("\n\n"),
-  // TODO: replace public/og_image.png with your own image.
   avatarUrl: "/jwall-engineering-avatar.png",
-  ogImage: "/og_image.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
     work: { order: 2, enabled: true, heading: "Work Experience", presentLabel: "Present" },
