@@ -9,10 +9,6 @@ on:
         description: Release tag to deploy (defaults to the latest GitHub Release)
         required: false
         type: string
-      v2_rehearsal:
-        description: Preview the current v1.32.1 production release with Core
-        type: boolean
-        default: false
 
 permissions: {}
 
@@ -59,7 +55,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ needs.release-please.outputs.tag }}
           INPUT_TAG: ${{ inputs.tag }}
-          REHEARSAL: ${{ inputs.v2_rehearsal }}
         run: |
           if [ "$EVENT_NAME" = "push" ]; then
             tag="$RELEASE_TAG"
@@ -67,10 +62,6 @@ jobs:
             tag="$INPUT_TAG"
           else
             tag="$(gh release view --json tagName --jq .tagName)"
-          fi
-          if [ "$REHEARSAL" = true ] && [ "$INPUT_TAG" != v1.32.1 ]; then
-            echo "::error::Core rehearsal requires explicit tag v1.32.1"
-            exit 1
           fi
           if [ -z "$tag" ]; then
             echo "::error::Could not determine a release tag to deploy"
@@ -123,23 +114,10 @@ jobs:
           path: dist
           retention-days: 1
 
-  deploy:
-    name: deploy
-    needs: [tag, build]
-    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && !inputs.v2_rehearsal }}
-    uses: JWall-Engineering/platform/.github/workflows/site-deploy.yml@live
-    with:
-      artifact: site
-      tag: ${{ needs.tag.outputs.tag }}
-      site-url: https://jwall.engineering
-    permissions:
-      contents: read
-      id-token: write # the apply role, through OIDC
-
   project:
     name: Project declaration
     needs: [tag, build]
-    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.v2_rehearsal }}
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -158,10 +136,9 @@ jobs:
   deploy-core:
     name: Core publisher
     needs: [tag, build, project]
-    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && needs.project.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.v2_rehearsal }}
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && needs.project.result == 'success' }}
     uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@c880c7ae35f630eaa7c92a1574dd049b6213297b
     with:
-      check-only: true
       tag: ${{ needs.tag.outputs.tag }}
     permissions:
       contents: read
