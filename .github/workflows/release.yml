@@ -137,7 +137,7 @@ jobs:
     name: Core publisher
     needs: [tag, build, project]
     if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && needs.project.result == 'success' }}
-    uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@c880c7ae35f630eaa7c92a1574dd049b6213297b
+    uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@9524d54a285784c4a96a5d382ddeb6a8c41fa595
     with:
       tag: ${{ needs.tag.outputs.tag }}
     permissions:
