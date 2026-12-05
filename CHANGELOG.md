@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.32.2](https://github.com/JWall-Engineering/site/compare/v1.32.1...v1.32.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **site:** use the shared brand artwork for social previews ([#130](https://github.com/JWall-Engineering/site/issues/130)) ([fc36cc3](https://github.com/JWall-Engineering/site/commit/fc36cc3f0e58b2a87fbad5a9a019b15f03588d36))
+
 ## [1.32.1](https://github.com/JWall-Engineering/site/compare/v1.32.0...v1.32.1) (2026-12-01)
 
 
