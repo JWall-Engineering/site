@@ -9,6 +9,10 @@ on:
         description: Release tag to deploy (defaults to the latest GitHub Release)
         required: false
         type: string
+      v2_rehearsal:
+        description: Preview the current v1.32.1 production release with Core
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -55,6 +59,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ needs.release-please.outputs.tag }}
           INPUT_TAG: ${{ inputs.tag }}
+          REHEARSAL: ${{ inputs.v2_rehearsal }}
         run: |
           if [ "$EVENT_NAME" = "push" ]; then
             tag="$RELEASE_TAG"
@@ -62,6 +67,10 @@ jobs:
             tag="$INPUT_TAG"
           else
             tag="$(gh release view --json tagName --jq .tagName)"
+          fi
+          if [ "$REHEARSAL" = true ] && [ "$INPUT_TAG" != v1.32.1 ]; then
+            echo "::error::Core rehearsal requires explicit tag v1.32.1"
+            exit 1
           fi
           if [ -z "$tag" ]; then
             echo "::error::Could not determine a release tag to deploy"
@@ -85,7 +94,24 @@ jobs:
         with:
           persist-credentials: false
           ref: refs/tags/${{ needs.tag.outputs.tag }}
-      - uses: ./.github/actions/setup
+      - name: Verify the baseline source
+        if: needs.tag.outputs.tag == 'v1.32.1'
+        run: test "$(git rev-parse HEAD)" = 779df41a471b0e1c9cb122f40ed1a41d69f394d8
+      - if: needs.tag.outputs.tag == 'v1.32.1'
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - if: needs.tag.outputs.tag == 'v1.32.1'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          cache: pnpm
+      - name: Install baseline dependencies
+        if: needs.tag.outputs.tag == 'v1.32.1'
+        run: |
+          test "$(node --version)" = v24.22.3
+          test "$(pnpm --version)" = 10.34.6
+          pnpm install --frozen-lockfile
+      - if: needs.tag.outputs.tag != 'v1.32.1'
+        uses: ./.github/actions/setup
       - name: Build
         run: pnpm build
         env:
@@ -100,7 +126,7 @@ jobs:
   deploy:
     name: deploy
     needs: [tag, build]
-    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && !inputs.v2_rehearsal }}
     uses: JWall-Engineering/platform/.github/workflows/site-deploy.yml@live
     with:
       artifact: site
@@ -109,3 +135,34 @@ jobs:
     permissions:
       contents: read
       id-token: write # the apply role, through OIDC
+
+  project:
+    name: Project declaration
+    needs: [tag, build]
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.v2_rehearsal }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
+        with:
+          name: project
+          path: project.hcl
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy-core:
+    name: Core publisher
+    needs: [tag, build, project]
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && needs.project.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.v2_rehearsal }}
+    uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@c880c7ae35f630eaa7c92a1574dd049b6213297b
+    with:
+      check-only: true
+      tag: ${{ needs.tag.outputs.tag }}
+    permissions:
+      contents: read
+      id-token: write
