@@ -1,4 +1,4 @@
-contract_version = "0.8.0"
+contract_version = "0.10.0"
 project          = "main-site"
 
 deployment "publish" {
