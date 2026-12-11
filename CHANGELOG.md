@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.32.3](https://github.com/JWall-Engineering/site/compare/v1.32.2...v1.32.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-minor-and-patch group with 12 updates ([#139](https://github.com/JWall-Engineering/site/issues/139)) ([05c002c](https://github.com/JWall-Engineering/site/commit/05c002c0933ec87e3421f79aa9fd294cd56c3f0d))
+
 ## [1.32.2](https://github.com/JWall-Engineering/site/compare/v1.32.1...v1.32.2) (2026-12-05)
 
 
