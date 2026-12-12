@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      check-only:
+        description: Verify the unchanged v1.32.2 baseline without publishing
+        type: boolean
+        default: false
       tag:
         description: Release tag to deploy (defaults to the latest GitHub Release)
         required: false
@@ -140,9 +144,10 @@ jobs:
     name: Core publisher
     needs: [tag, build, project]
     if: ${{ !cancelled() && needs.tag.result == 'success' && needs.build.result == 'success' && needs.project.result == 'success' }}
-    uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@7fd00f0d951f2b391f18a185f0a0a812b7440351
+    uses: JWall-Engineering/platform/.github/workflows/main-site-publish.yml@3e5841cef1bc6802f54d0e3bb6eb1e2b260289ef
     with:
       tag: ${{ needs.tag.outputs.tag }}
+      check-only: ${{ inputs.check-only || false }}
     permissions:
       contents: read
       id-token: write
