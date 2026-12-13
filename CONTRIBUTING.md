@@ -131,8 +131,8 @@ Releases are automated and human-gated:
    and shows exactly what will ship.
 2. Nothing merges on its own. The owner merges the release PR when ready.
 3. That merge creates the `vX.Y.Z` tag and GitHub Release; the same workflow
-   builds that tag and the reusable **deploy** workflow applies the
-   infrastructure, syncs the build to S3 and invalidates CloudFront.
+   builds that tag and sends the site and caller declaration to the
+   [protected Core publisher](.jaws/README.md) for the reviewed release.
 
 Versions start at `0.1.0`. While below `1.0.0`, breaking changes bump the
 minor version. The `Release` workflow can also be run manually to redeploy
@@ -149,7 +149,8 @@ src/data/config.ts       site URL, SEO, theme
 src/content/blog/        MDX posts
 src/components/          React islands and UI
 src/pages/               Astro routes
-jaws.yaml  the site's infrastructure, managed by the jaws CLI
+.jaws/project.hcl        Core production publisher declaration
+jaws.yaml                V1 hosting declaration for PR plans and previews
 tools/commitlint/        custom commitlint rule + tests
 .github/workflows/       ci.yml (PR checks), release.yml (release + deploy)
 docs/repo-setup.md       one-time GitHub configuration
