@@ -16,9 +16,9 @@ and runs on [Jaws](https://github.com/Jaws-Platform/jaws).
 ## How it works
 
 A static [Astro](https://astro.build) site (TypeScript, React islands, Tailwind
-CSS) served from S3 and CloudFront. Its infrastructure is [`jaws.yaml`](jaws.yaml),
-planned on every pull request and applied on every release by the workflows of
-JWall Engineering's [platform](https://github.com/JWall-Engineering/platform).
+CSS) served from S3 and CloudFront. [V1 hosting](jaws.yaml) still drives
+PR plans and previews. The [JAWS publishing guide](.jaws/README.md) explains
+how the tagged build and Core declaration reach the protected publisher.
 
 - **Pull requests** are squash-merged as one-line conventional commits, and each
   one gets a live preview at `https://pr-<n>.preview.jwall.engineering/`.

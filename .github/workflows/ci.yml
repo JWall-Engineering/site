@@ -22,7 +22,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+      - run: bash .jaws/test-project.sh
       - run: pnpm build
+      - name: Reject publisher configuration and links in the site
+        run: |
+          unsafe=$(find dist \( -iname .jaws -o -iname project.hcl -o -iname jaws.hcl -o -type l \) -print -quit)
+          test -z "$unsafe"
       - name: Verify static output
         run: |
           test -f dist/index.html
