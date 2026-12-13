@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.32.4](https://github.com/JWall-Engineering/site/compare/v1.32.3...v1.32.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **infra:** keep publisher configuration out of site artifacts ([84a2f1c](https://github.com/JWall-Engineering/site/commit/84a2f1cb93b82b56ab3f0faa18f496ad6fa310e1))
+
 ## [1.32.3](https://github.com/JWall-Engineering/site/compare/v1.32.2...v1.32.3) (2026-12-11)
 
 
